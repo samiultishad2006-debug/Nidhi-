@@ -1,81 +1,205 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Generate PWA Icons — Nidhi's Universe</title>
+<html lang="en"><head><meta charset="utf-8"><title>Nidhi's Little Universe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6c6dc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
 <style>
-  body{font-family:Georgia,serif;background:linear-gradient(135deg,#fff0f6,#f1e8ff);
-       min-height:100vh;margin:0;display:flex;align-items:center;justify-content:center;padding:2rem}
-  .box{background:#fff;border-radius:24px;padding:2rem;max-width:520px;
-       box-shadow:0 12px 40px #e07aa855;text-align:center}
-  h1{margin-top:0;color:#4a3550}
-  button{background:linear-gradient(135deg,#ee5d98,#b69ae6);color:#fff;border:0;
-         border-radius:99px;padding:.8em 1.6em;font-size:1rem;cursor:pointer;
-         margin:.4em;box-shadow:0 6px 18px #e07aa855}
-  button:hover{transform:translateY(-2px)}
-  code{background:#fff0f6;padding:2px 6px;border-radius:6px;color:#c2417b}
-  #preview{margin:1rem auto;width:120px;height:120px;border-radius:24px;
-           box-shadow:0 6px 20px #b69ae644;display:block}
-</style>
-</head>
-<body>
-<div class="box">
-  <img id="preview" alt="icon">
-  <h1>🌷 Generate PWA Icons</h1>
-  <p>Click below to download <code>icon-192.png</code> and <code>icon-512.png</code>.</p>
-  <button onclick="download(192,'icon-192.png')">⬇ icon-192.png</button>
-  <button onclick="download(512,'icon-512.png')">⬇ icon-512.png</button>
-  <p style="font-size:.85rem;color:#85758d">
-    Put them next to <code>index.html</code>, then commit &amp; push.
-  </p>
-</div>
-
+:root,[data-theme=pastel]{--bg:linear-gradient(135deg,#fff0f6,#f1e8ff 60%,#fff4ea);--ac:#e07aa8;--ac2:#b69ae6;--tx:#4a3550;--mu:#85758d;--card:rgba(255,255,255,.72)}
+[data-theme=lavender]{--bg:linear-gradient(135deg,#f3ecff,#e6ddff,#fdf2ff);--ac:#9b7ae0;--ac2:#e07aa8}
+[data-theme=pink]{--bg:linear-gradient(135deg,#ffe8f1,#ffd9e8,#fff4ea);--ac:#ee5d98;--ac2:#f6a6c8}
+[data-theme=dark]{--bg:linear-gradient(135deg,#1d1626,#2a1f3a);--ac:#f08fba;--ac2:#b69ae6;--tx:#f3e8f7;--mu:#b9a8c4;--card:rgba(70,52,90,.6)}
+*{box-sizing:border-box}html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg) fixed;color:var(--tx);font-family:Georgia,'Palatino Linotype',serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+h1,h2,h3{font-weight:600;margin:.2em 0}small,.mu{color:var(--mu)}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;border-radius:99px;padding:.65em 1.4em;cursor:pointer;box-shadow:0 6px 18px #e07aa855;transition:transform .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--ac);box-shadow:none}
+.ib{background:none;border:0;cursor:pointer;font-size:1.05rem;padding:.2em}
+input,select,textarea{width:100%;padding:.65em .9em;border-radius:14px;border:1px solid #e07aa855;background:var(--card);margin:.3em 0 .7em}
+textarea{min-height:90px}
+.glass{backdrop-filter:blur(10px)}.card,.glass{background:var(--card);border:1px solid #ffffff66;border-radius:22px;box-shadow:0 8px 30px #b69ae622;padding:1rem}
+.screen{position:fixed;z-index:5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem;transition:opacity .6s}
+.screen.off{opacity:0;pointer-events:none}
+.mbg{position:fixed;inset:0;z-index:-1;opacity:0;transition:opacity 4s ease;pointer-events:none}
+#hearts span{position:fixed;bottom:-30px;animation:fl linear infinite;opacity:.6;pointer-events:none}
+@keyframes fl{to{transform:translateY(-110vh) rotate(40deg)}}
+.big{font-size:clamp(2.2rem,8vw,4.2rem);background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop 1.2s both,sh 4s linear infinite}@keyframes sh{to{background-position:200% center}}.sp{position:fixed;pointer-events:none;z-index:60;animation:spk .9s forwards}@keyframes spk{to{opacity:0;transform:translateY(-30px) scale(.4)}}
+@keyframes pop{from{opacity:0;transform:scale(.8) translateY(20px)}}
+#app{display:flex;min-height:100vh;position:relative;z-index:1}
+#side{width:230px;padding:1rem;position:sticky;top:0;height:100vh;overflow:auto;flex:none}
+#side a{display:block;padding:.55em .8em;border-radius:12px;cursor:pointer;margin:2px 0}
+#side a:hover,#side a.on{background:linear-gradient(135deg,#e07aa833,#b69ae633)}
+#main{flex:1;padding:1.2rem;min-width:0;display:flex;flex-direction:column}#view{flex:1;max-width:1000px;width:100%;margin:auto}
+#menu{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;z-index:20}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;margin-top:1rem}
+.card img.cv,.ph{width:100%;height:150px;object-fit:cover;border-radius:16px;margin-bottom:.5rem}
+.ph{display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,#ffd9e8,#e6ddff)}
+.done h3{text-decoration:line-through;opacity:.6}
+.bar{height:8px;border-radius:9px;background:#e07aa822;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.8rem;margin:1rem 0}
+.tiles a{cursor:pointer;text-align:center}
+#m{position:fixed;inset:0;background:#0006;z-index:40;display:flex;align-items:center;justify-content:center;padding:1rem}#m[hidden]{display:none}
+.mb{background:var(--bg);background-color:var(--card);max-height:90vh;overflow:auto;border-radius:24px;padding:1.3rem;width:min(460px,100%);background:#fff7fb;color:#4a3550}
+[data-theme=dark] .mb{background:#2a1f3a;color:#f3e8f7}
+.mb img{max-width:100%;border-radius:12px}
+#mini{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:30}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:.6em 1.2em;border-radius:99px;z-index:50;opacity:0;transition:.3s;pointer-events:none}#toast.on{opacity:1}
+footer{text-align:center;padding:1.5rem 0 .5rem;font-size:.78rem;color:var(--mu)}footer i{display:block;opacity:.8}
+.flowers span{font-size:2.4rem;display:inline-block;animation:pop 1s both}
+.env{position:relative;z-index:0;width:260px;height:170px;margin:90px auto 20px;background:#f7c6dc;border-radius:8px;cursor:pointer}
+.flap{position:absolute;top:0;left:0;border:130px solid transparent;border-top:90px solid #e9a3c4;transform-origin:top;transition:transform .7s}
+.env.open .flap{transform:rotateX(180deg)}
+.paper{position:absolute;inset:10px;background:#fff;border-radius:6px;transition:transform .8s .4s;z-index:-1}.env.open .paper{transform:translateY(-110px)}
+.mood{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:.8rem}.mood div{padding:4px;border-radius:8px;background:#e07aa811;min-height:42px}
+.bars{display:flex;gap:6px;align-items:flex-end;height:90px}.bars div{flex:1;background:linear-gradient(var(--ac),var(--ac2));border-radius:6px 6px 0 0;text-align:center;font-size:.7rem;color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}#hearts{display:none}}
+@media(max-width:760px){#side{position:fixed;left:-250px;z-index:15;background:var(--bg);background-color:#fff0f6;transition:left .3s;height:100%}#side.open{left:0}#menu{display:block}[data-theme=dark] #side{background:#1d1626}}
+</style></head><body>
+<div id="hearts"></div><div class="mbg" id="mb1"></div><div class="mbg" id="mb2"></div>
+<div class="screen" id="welcome"><button class="ib" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px" onclick="SND=!SND;this.textContent=SND?'🔊':'🔇';if(!SND)speechSynthesis.cancel()">🔊</button><div style="font-size:2.5rem">🌸 ✨ 🌷</div><h1 class="big">Welcome, Nidhi! ❤️</h1><h3>A little world, created just for you.</h3><p class="mu" style="max-width:420px">Every little detail has a story, and this little universe is waiting for you.</p><button class="btn" onclick="toLogin()">Enter Your World ✨</button></div>
+<div class="screen off" id="login"><form class="glass" style="width:min(360px,100%)" onsubmit="return doLogin(event)"><div style="font-size:2rem">🔐🌸</div><h2>Nidhi’s Little Universe</h2><input id="u" placeholder="Username" autocomplete="username"><div class="row"><input id="p" type="password" placeholder="Password" autocomplete="current-password" style="flex:1"><button type="button" class="ib" onclick="const i=document.getElementById('p');i.type=i.type=='password'?'text':'password'">👁️</button></div><label class="row"><input type="checkbox" id="rm" style="width:auto;margin:0" checked> Remember me</label><p id="err" style="color:#d6336c;min-height:1.2em"></p><button class="btn" style="width:100%">Login 💖</button><small class="mu">Demo only: this frontend login is not real security. Connect a backend (Supabase/Firebase Auth) later.</small></form></div>
+<div id="app" hidden><button class="btn" id="menu" onclick="side.classList.toggle('open')">☰</button><nav id="side" class="glass"></nav><div id="main"><div id="view"></div><footer>Made with ❤️ by Samiul<i>Every little detail has a story.</i></footer></div></div>
+<div id="m" hidden onclick="if(event.target==this)closeM()"></div><button class="btn" id="mini" hidden onclick="pp()">🎵</button><div id="toast"></div>
 <script>
-const SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <radialGradient id="bg" cx="50%" cy="40%" r="75%">
-      <stop offset="0%" stop-color="#fff0f6"/>
-      <stop offset="55%" stop-color="#f1e8ff"/>
-      <stop offset="100%" stop-color="#f6c6dc"/>
-    </radialGradient>
-    <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ee5d98"/>
-      <stop offset="100%" stop-color="#b69ae6"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <path d="M256 400c-7 0-13-2-18-7-60-52-126-105-126-171 0-45 37-82 82-82 23 0 44 10 62 27 18-17 39-27 62-27 45 0 82 37 82 82 0 66-66 119-126 171-5 5-11 7-18 7z" fill="url(#heart)"/>
-  <text x="256" y="130" font-family="Georgia,serif" font-size="96" text-anchor="middle" fill="#ffffff" opacity="0.95">&#127800;</text>
-  <text x="92" y="450" font-size="78" text-anchor="middle">&#10024;</text>
-  <text x="420" y="450" font-size="78" text-anchor="middle">&#128151;</text>
-</svg>`;
-
-const dataUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(SVG)));
-document.getElementById('preview').src = dataUrl;
-
-function render(size) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      c.width = c.height = size;
-      c.getContext('2d').drawImage(img, 0, 0, size, size);
-      c.toBlob((b) => resolve(b), 'image/png');
-    };
-    img.src = dataUrl;
-  });
-}
-
-async function download(size, name) {
-  const blob = await render(size);
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-}
-</script>
-</body>
-</html>
+const $=s=>document.querySelector(s),K='nlu_v1',e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),today=()=>new Date().toISOString().slice(0,10);
+const MO={Happy:'😊',Sad:'😢',Excited:'🤩',Peaceful:'😌',Tired:'😴',Motivated:'💪',Grateful:'🙏'},MK=Object.keys(MO);
+const T={text:'text',num:'number',date:'date',time:'time'};
+const C={
+music:{t:'My Music',i:'🎵',f:[['title','Song title','text'],['artist','Artist','text'],['url','Audio URL (your own source)','text']],aud:1,fav:1},
+books:{t:'My Books',i:'📚',f:[['title','Title','text'],['author','Author','text'],['status','Status','sel',['Want to Read','Currently Reading','Completed']],['progress','Progress %','num'],['notes','Personal notes','area']],img:1,fav:1},
+smile:{t:'Your Smile ❤️',i:'😊',f:[['title','Caption','text'],['album','Album','text']],img:1,fav:1},
+pics:{t:'My Pictures',i:'📸',f:[['title','Description','text'],['album','Album','sel',['Beautiful Moments','University','Family','Friends','Nature','Special Days','My Favorite Pictures']],['date','Date','date']],img:1,fav:1},
+food:{t:'Food Diary',i:'🍓',f:[['title','Food name','text'],['category','Category','sel',['Breakfast','Lunch','Dinner','Snacks','Desserts','Drinks']],['status','Status','sel',['Already tried','Want to try']],['rating','Rating (1-5)','num'],['place','Favorite restaurant','text'],['notes','Description','area']],img:1,fav:1},
+dreams:{t:'My Dreams',i:'🚀',f:[['title','Dream / goal','text'],['notes','Description & small steps','area'],['cat','Category (business, skill…)','text'],['budget','Estimated budget','text'],['date','Deadline','date']],done:1,fav:1},
+routine:{t:'My Daily Routine',i:'🗓️',f:[['title','Task','text'],['cat','Category','sel',['Food','University','Prayer','Personal','Custom']],['time','Time (you set it)','time'],['date','Date / deadline','date']],done:1},
+mem:{t:'My Memories',i:'💞',f:[['title','Memory title','text'],['date','Date','date'],['people','People involved','text'],['place','Location','text'],['story','Story','area']],img:1,fav:1},
+journal:{t:'My Journal',i:'🌙',f:[['title','Title','text'],['date','Date','date'],['mood','Mood','sel',MK],['story','Thoughts / gratitude','area']]},
+wish:{t:'My Wishlist',i:'✨',f:[['title','I want to experience…','text'],['cat','Type','sel',['Place','Food','Buy','Skill','Achievement','Experience']],['prio','Priority','sel',['High','Medium','Low']],['date','Target date','date']],done:1,fav:1},
+care:{t:'Self-Care',i:'🌸',f:[['title','Activity (sleep, exercise, skincare…)','text'],['val','Amount / note','text'],['date','Date','date']]},
+future:{t:'Dear Future Me…',i:'💌',f:[['title','Title','text'],['date','Open on','date'],['story','Letter','area']]}};
+const NAV=['home','music','books','smile','pics','food','dreams','routine','mem','journal','wish','care','garden','surprise','future','settings'];
+const NM={home:['Home','🏡'],garden:['Dream Garden','🌻'],surprise:['Special Surprise','💌'],settings:['Settings','⚙️']};
+const nm=k=>NM[k]||[C[k].t,C[k].i];
+const QU=['Your dreams deserve a chance to become reality.','Small steps every day make a big garden.','You are allowed to bloom at your own pace.','Today is a soft, beautiful beginning.','Be gentle with yourself — you are doing great.'];
+function seed(){const m=(id,title,x)=>({id,title,...x});return{
+music:[m('s1','যদি ডেকে বলি এসো হাত ধরো চলো ভিজি আজ বৃষ্টিতে',{artist:'Add the artist (and your own audio file)',fav:1})],
+books:[m('b1','The Alchemist',{author:'Paulo Coelho',status:'Completed',progress:100}),m('b2','Ikigai',{author:'Héctor García & Francesc Miralles',status:'Currently Reading',progress:40}),m('b3','Atomic Habits',{author:'James Clear',status:'Want to Read',progress:0}),m('b4','The Psychology of Money',{author:'Morgan Housel',status:'Want to Read',progress:0})],
+smile:[],pics:[],food:[m('f1','Chocolate cake',{category:'Desserts',status:'Already tried',rating:5,notes:'Warm, gooey and perfect on rainy days.'})],
+dreams:[m('d1','Start my own little brand',{notes:'Step 1: write the idea. Step 2: research customers. Step 3: small budget plan.',cat:'Business',done:0})],
+routine:['Fajr','Dhuhr','Asr','Maghrib','Isha'].map((p,i)=>m('p'+i,p,{cat:'Prayer',done:0})).concat([m('r1','Drink water',{cat:'Food',done:0}),m('r2','Read 10 pages',{cat:'Personal',done:0})]),
+mem:[m('m1','A rainy evening',{date:today(),people:'Friends',story:'Add your own little story here. ☔',fav:1})],
+journal:[],wish:[m('w1','Visit a place with mountains',{cat:'Place',prio:'High',done:0})],care:[],future:[],
+water:{},letter:'Some people deserve a little corner of happiness. This little universe is a small collection of beautiful things, created with the hope that it brings a smile to your face.',theme:'pastel',name:'Nidhi',doneAt:{}}}
+let D=(()=>{try{return JSON.parse(localStorage.getItem(K))||seed()}catch(x){return seed()}})(),R='home',Q='',P={},A=new Audio(),cur=-1;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(x){toast('Storage is full — use smaller files')}};
+function toast(t){const o=$('#toast');o.textContent=t;o.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>o.classList.remove('on'),2400)}
+document.documentElement.dataset.theme=D.theme;
+for(let i=0;i<8;i++){const s=document.createElement('span');s.textContent=['❤️','✨','🌸','💗'][i%4];s.style.cssText=`left:${Math.random()*100}%;font-size:${12+Math.random()*16}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*12}s`;$('#hearts').append(s)}
+/* auth (frontend demo only) */
+const authed=()=>localStorage.getItem('nlu_auth')||sessionStorage.getItem('nlu_auth');
+function toLogin(){$('#welcome').classList.add('off');$('#login').classList.remove('off')}
+function doLogin(ev){ev.preventDefault();const u=$('#u').value.trim().toLowerCase(),p=$('#p').value;
+ if((u=='nihdi'||u=='nidhi')&&p=='262'){($('#rm').checked?localStorage:sessionStorage).setItem('nlu_auth','1');$('#login').classList.add('off');enter()}
+ else{$('#err').textContent='Oops, that didn’t match. Please try again 🌷'}return false}
+function logout(){localStorage.removeItem('nlu_auth');sessionStorage.removeItem('nlu_auth');A.pause();location.reload()}
+function enter(){$('#welcome').classList.add('off');$('#login').classList.add('off');$('#app').hidden=false;
+ $('#side').innerHTML='<h3>🌸 Nidhi’s Universe</h3>'+NAV.map(k=>`<a data-k="${k}" onclick="go('${k}')">${nm(k)[1]} ${nm(k)[0]}</a>`).join('')+'<a onclick="logout()">🚪 Logout</a>';go('home');setBtn();bg()}
+function go(k){if(!authed())return location.reload();R=k;Q='';$('#side').classList.remove('open');document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.dataset.k==k));render();scrollTo(0,0)}
+function render(){const v=$('#view');v.innerHTML=R=='home'?home():R=='garden'?garden():R=='surprise'?surprise():R=='settings'?settings():list(R)}
+/* generic list */
+function list(k){const c=C[k];let pre=pres(k);return `<h2>${c.i} ${c.t}</h2>${pre}<div class="row" style="margin-top:1rem"><input id="q" placeholder="Search…" oninput="Q=this.value.toLowerCase();$('#g').innerHTML=grid('${k}')" style="flex:1;margin:0"><button class="btn" onclick="openForm('${k}')">＋ Add</button></div><div class="grid" id="g">${grid(k)}</div>`}
+function grid(k){const c=C[k],a=D[k].filter(x=>!Q||c.f.some(f=>String(x[f[0]]||'').toLowerCase().includes(Q)));
+ if(!a.length)return `<div class="card" style="grid-column:1/-1;text-align:center">${c.i}<br>Nothing here yet. Tap “Add” to begin 🌷</div>`;
+ return a.map(x=>{const lock=k=='future'&&x.date>today();let h=`<div class="card ${x.done?'done':''}">`;
+ if(c.img)h+=x.img?`<img class="cv" loading="lazy" decoding="async" style="cursor:pointer" onclick="view('${k}','${x.id}')" src="${x.img}" alt="">`:`<div class="ph" style="cursor:pointer" onclick="view('${k}','${x.id}')">${c.i}</div>`;
+ h+=`<h3 style="cursor:pointer" onclick="view('${k}','${x.id}')">${k=='journal'&&x.mood?MO[x.mood]+' ':''}${e(x.title)}</h3>`;
+ c.f.slice(1).forEach(f=>{const v=x[f[0]];if(!v&&v!==0)return;if(lock&&f[0]=='story')return h+=`<small>🔒 Opens in ${Math.ceil((new Date(x.date)-new Date())/864e5)} day(s)</small><br>`;
+  h+=f[2]=='area'?`<p>${e(v)}</p>`:`<small>${f[1].split(' (')[0]}: ${e(v)}</small><br>`});
+ if(k=='books')h+=`<div class="bar"><i style="width:${+x.progress||0}%"></i></div>`;
+ if(k=='music')h+=`<button class="btn" onclick="play('${x.id}')">▶ Play</button> ${x.aud||x.url?'':'<br><small>⚠ No audio yet — tap ✏️ to upload your song</small>'}`;
+ h+=`<div class="row" style="margin-top:.5rem"><button class="ib" title="Open" onclick="view('${k}','${x.id}')">📖</button>${c.fav?`<button class="ib" onclick="tog('${k}','${x.id}','fav')">${x.fav?'💖':'🤍'}</button>`:''}${c.done?`<button class="ib" onclick="tog('${k}','${x.id}','done')">${x.done?'✅':'⬜'}</button>`:''}<button class="ib" onclick="openForm('${k}','${x.id}')">✏️</button>${x.img?`<a class="ib" download="photo.jpg" href="${x.img}">⬇️</a>`:''}${x.id=='s1'?'<span class="ib" title="Permanent song">📌</span>':`<button class="ib" onclick="del('${k}','${x.id}')">🗑️</button>`}</div></div>`;return h}).join('')}
+function pres(k){
+ if(k=='smile'||k=='pics')return `<div class="card"><button class="btn" onclick="SS.i=0;slide('${k}')">🎞️ Slideshow</button> <small>Tap a photo to see it bigger. Search by album name too.</small></div>`;
+ if(k=='food')return `<div class="card">🍓 <b>Today’s Food Wish</b><input id="fw" value="${e(D.fw||'')}" placeholder="What do you want to eat today?"><button class="btn" onclick="D.fw=$('#fw').value;save();toast('Saved 🍓')">Save wish</button></div>`;
+ if(k=='music')return `<div class="card" style="text-align:center"><div style="font-size:2.4rem">☔🎶</div><b id="np">${e(D.music[0]?.title||'No songs yet')}</b><br><small id="na">${e(D.music[0]?.artist||'')}</small><div class="row" style="justify-content:center;margin:.6rem"><button class="ib" onclick="step(-1)">⏮</button><button class="btn" id="pp" onclick="pp()">${RN||!A.paused?'⏸':'▶'}</button><button class="ib" onclick="step(1)">⏭</button></div><input type="range" id="pr" value="0" max="100" oninput="A.duration&&(A.currentTime=A.duration*this.value/100)"><label>🔊<input type="range" min="0" max="100" value="80" oninput="A.volume=this.value/100;RN&&(RN.g.gain.value=A.volume*.6)"></label><div class="row" style="justify-content:center;margin-top:.5rem"><button class="btn" onclick="openForm('music')">＋ Upload song / add URL</button><button class="btn ghost" onclick="rain()">☔ Rain sound</button></div><small>Songs can’t be bundled (copyright). Upload your own audio file or paste your own link, then press ▶ Play. Until then, tap ☔ for soft rain sounds.</small></div>`;
+ if(k=='routine'){const n=D.routine.length,d=D.routine.filter(x=>x.done).length,p=n?Math.round(d*100/n):0;return `<div class="card">Today’s progress: <b>${p}%</b> (${d}/${n})<div class="bar"><i style="width:${p}%"></i></div></div>`}
+ if(k=='dreams')return `<div class="card">✨ <i>Your dreams deserve a chance to become reality.</i><br><small>Complete a dream to grow a flower in your Dream Garden 🌻</small></div>`;
+ if(k=='journal'){const d=new Date(),n=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();let h='';for(let i=1;i<=n;i++){const s=today().slice(0,8)+String(i).padStart(2,'0'),j=D.journal.find(x=>x.date==s);h+=`<div>${i}<br>${j?MO[j.mood]||'📝':''}</div>`}return `<div class="card"><b>Mood calendar</b><div class="mood">${h}</div></div>`}
+ if(k=='care'){const w=D.water[today()]||0,days=[...Array(7)].map((_,i)=>{const t=new Date(Date.now()-(6-i)*864e5).toISOString().slice(0,10);return[t,D.water[t]||0]});return `<div class="card"><b>💧 Water today: ${w}/8 glasses</b><div class="row"><button class="btn" onclick="wat(1)">＋ Glass</button><button class="btn ghost" onclick="wat(-1)">－</button></div><div class="bars" style="margin-top:.6rem">${days.map(x=>`<div style="height:${Math.max(x[1]*11,6)}px">${x[1]}</div>`).join('')}</div><small>Last 7 days</small><p>🌷 Affirmation: ${QU[new Date().getDate()%QU.length]}</p></div>`}
+ return ''}
+const wat=n=>{const t=today();D.water[t]=Math.max(0,(D.water[t]||0)+n);save();render()};
+function tog(k,id,f){const x=D[k].find(o=>o.id==id);x[f]=x[f]?0:1;if(f=='done'){D.doneAt[k+id]=x.done?today():null}save();render();if(f=='done'&&x.done)toast('Yay! 🌸 Well done')}
+function ask(msg,fn){modal(`<p>${msg}</p><div class="row"><button class="btn" id="yes">Yes</button><button class="btn ghost" onclick="closeM()">Cancel</button></div>`);$('#yes').onclick=fn}
+function del(k,id){if(id=='s1')return toast('📌 This is your permanent song');ask('Delete this item? 🗑️',()=>{D[k]=D[k].filter(o=>o.id!=id);save();closeM();toast('Deleted')})}
+/* form */
+function openForm(k,id){const c=C[k],x=id?D[k].find(o=>o.id==id):{};P={img:x.img,aud:x.aud};let h=`<h2>${id?'Edit':'Add'} · ${c.t}</h2>`;
+ c.f.forEach(f=>{const n=f[0],v=x[n]??(f[2]=='date'?today():'');h+=`<label>${f[1]}`;
+  h+=f[2]=='area'?`<textarea name="${n}">${e(v)}</textarea>`:f[2]=='sel'?`<select name="${n}">${f[3].map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('')}</select>`:`<input name="${n}" type="${T[f[2]]}" value="${e(v)}">`;h+='</label>'});
+ if(c.img)h+=`<label>Picture (JPG/PNG/WebP)<input type="file" accept="image/*" onchange="pick(this,'img')"></label><img id="pv" alt="" ${x.img?`src="${x.img}"`:'hidden'}>`;
+ if(c.aud)h+=`<label>Audio file (max 40 MB)<input type="file" accept="audio/*" onchange="pick(this,'aud')"></label>`;
+ h+=`<div class="row"><button class="btn" onclick="sub('${k}','${id||''}')">Save</button><button class="btn ghost" onclick="closeM()">Cancel</button></div>`;modal(h)}
+const modal=h=>{$('#m').innerHTML=`<div class="mb">${h}</div>`;$('#m').hidden=false},closeM=()=>{$('#m').hidden=true;clearInterval(SS.t);SS.t=null;if(R!='home')render()};
+function pick(el,t){const f=el.files[0];if(!f)return;const r=new FileReader();
+ if(t=='img'){if(!f.type.startsWith('image/'))return toast('Please choose an image file');if(f.size>8e6)return toast('Image is too big (max 8 MB)');
+  r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,700/Math.max(i.width,i.height)),cv=document.createElement('canvas');cv.width=i.width*s;cv.height=i.height*s;cv.getContext('2d').drawImage(i,0,0,cv.width,cv.height);P.img=cv.toDataURL('image/jpeg',.8);$('#pv').src=P.img;$('#pv').hidden=false};i.src=r.result}}
+ else{if(!f.type.startsWith('audio/'))return toast('Please choose an audio file');if(f.size>40e6){el.value='';return toast('File is over 40 MB')}P.file=f;P.aud='idb';return toast('Audio ready — press Save')}
+ r.readAsDataURL(f)}
+async function sub(k,id){const c=C[k],o=id?D[k].find(x=>x.id==id):{id:'i'+Date.now()+Math.random().toString(36).slice(2,5)};
+ document.querySelectorAll('#m [name]').forEach(i=>o[i.name]=i.value.trim());
+ if(!o[c.f[0][0]])return toast('Please fill in the first field 🌷');
+ if(c.img)o.img=P.img;if(c.aud){o.aud=P.aud;if(P.file){try{await aput(o.id,P.file)}catch(x){o.aud='';toast('Could not store audio')}}}if(!id)D[k].unshift(o);save();closeM();render();toast('Saved 💖');if(k=='music'&&!BG)bg()}
+/* music */
+async function play(id){const i=D.music.findIndex(x=>x.id==id);cur=i;const m=D.music[i];let s=m.url;if(m.aud=='idb'){try{const b=await aget(m.id);if(b)s=URL.createObjectURL(b)}catch(x){}}else if(m.aud)s=m.aud;const np=$('#np');if(np){np.textContent=m.title;$('#na').textContent=m.artist||''}
+ if(!s){A.pause();if(!RN)rain();setBtn();return toast('☔ Playing rain sounds. Add your own audio file/URL with ✏️ to hear the real song')}if(RN){RN.stop();RN=null}A.src=s;A.play().catch(()=>{BG=0})}
+function pp(){if(RN){RN.stop();RN=null;return setBtn()}if(cur<0)return play(D.music[0]?.id);A.paused?A.play():A.pause()}
+function step(d){if(!D.music.length)return;play(D.music[(cur+d+D.music.length)%D.music.length].id)}
+A.volume=.8;A.onplay=A.onpause=()=>setBtn();A.onerror=()=>toast('Could not load this audio source');A.onended=()=>step(1);
+A.ontimeupdate=()=>{const r=$('#pr');if(r&&A.duration)r.value=A.currentTime*100/A.duration};
+/* special views */
+function home(){const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening',r=D.routine,d=r.filter(x=>x.done),up=[...D.dreams,...D.wish,...D.routine].filter(x=>x.date>=today()&&!x.done).sort((a,b)=>a.date>b.date?1:-1).slice(0,4),fm=D.mem.find(x=>x.fav)||D.mem[0];
+ return `<h1 class="big" style="font-size:clamp(1.6rem,5vw,2.6rem)">Welcome to your Little Universe, ${e(D.name)}! ❤️</h1><p>${g} 🌷 <b id="clk"></b></p><div class="card">💬 <i>${QU[new Date().getDate()%QU.length]}</i></div>
+ <div class="tiles">${NAV.slice(1).map(k=>`<a class="card" onclick="go('${k}')">${nm(k)[1]}<br><small>${nm(k)[0]}</small></a>`).join('')}</div>
+ <div class="grid"><div class="card"><h3>✅ Today’s tasks</h3>${r.length?`${d.length}/${r.length} completed`:'No routines yet'}<div class="bar"><i style="width:${r.length?d.length*100/r.length:0}%"></i></div><br><button class="btn ghost" onclick="go('routine')">Open routine</button></div>
+ <div class="card"><h3>📅 Upcoming</h3>${up.length?up.map(x=>`<div>• ${e(x.title)} <small>${e(x.date)}</small></div>`).join(''):'<small>Nothing scheduled — add deadlines in Dreams, Routine or Wishlist.</small>'}</div>
+ <div class="card"><h3>💞 Featured memory</h3>${fm?`<b>${e(fm.title)}</b><p>${e(fm.story||'')}</p>`:'<small>Add a memory to feature it here.</small>'}</div>
+ <div class="card"><h3>🎵 Music</h3>${e(D.music[0]?.title||'')}<br><br><button class="btn" onclick="go('music')">Open player</button></div></div>`}
+setInterval(()=>{const c=$('#clk');if(c)c.textContent=new Date().toLocaleString([], {dateStyle:'full',timeStyle:'short'})},1000);
+function garden(){const FL=['🌸','🌷','🌻','🌼','🌹','💐','🪻'],ds=[...D.dreams,...D.wish].filter(x=>x.done),hist={};ds.forEach(x=>{const m=(D.doneAt['dreams'+x.id]||D.doneAt['wish'+x.id]||today()).slice(0,7);hist[m]=(hist[m]||0)+1});
+ return `<h2>🌻 My Dream Garden</h2><div class="card flowers" style="min-height:200px;background:linear-gradient(#e6f4ff55,#d9f2d955)">${ds.length?ds.map((x,i)=>`<span style="animation-delay:${i*.15}s" title="${e(x.title)}">${FL[i%FL.length]}</span>`).join(''):'<p class="mu">Your garden is waiting. Complete a dream or wish to plant your first flower 🌱</p>'}</div><div class="card" style="margin-top:1rem"><b>${ds.length} flowers grown</b><br>${Object.keys(hist).sort().map(m=>`<small>${m}: ${'🌸'.repeat(hist[m])}</small><br>`).join('')||'<small>Monthly growth will appear here.</small>'}</div>`}
+function surprise(){return `<h2>💌 A Little Surprise</h2><p class="mu" style="text-align:center">Tap the envelope</p><div class="env" onclick="openEnv(this)"><div class="paper"></div><div class="flap"></div></div><div id="lt" class="card" hidden style="text-align:center;font-size:1.1rem"><p id="lp">${e(D.letter)}</p><small>— with love ❤️</small><br><button class="btn ghost" onclick="editLetter()">Edit letter</button></div>`}
+function openEnv(el){el.classList.add('open');chime();setTimeout(()=>{$('#lt').hidden=false;for(let i=0;i<18;i++){const s=document.createElement('span');s.textContent='💖';s.style.cssText=`position:fixed;bottom:0;left:${Math.random()*100}%;font-size:22px;animation:fl ${3+Math.random()*3}s linear forwards;pointer-events:none`;document.body.append(s);setTimeout(()=>s.remove(),6500)}},900)}
+function editLetter(){modal(`<h2>Edit letter</h2><textarea id="lx" style="min-height:160px">${e(D.letter)}</textarea><div class="row"><button class="btn" onclick="D.letter=$('#lx').value;save();closeM();render()">Save</button><button class="btn ghost" onclick="closeM()">Cancel</button></div>`)}
+function settings(){return `<h2>⚙️ Settings</h2><div class="card"><label>Display name<input id="sn" value="${e(D.name)}"></label><button class="btn" onclick="D.name=$('#sn').value||'Nidhi';save();toast('Saved 💖')">Save profile</button></div><div class="card" style="margin-top:1rem"><b>🎨 Mood</b><br><small>The colors and floating symbols change softly with time and with the song.</small><div class="row" style="margin-top:.5rem">${['auto','off',...MD.map(m=>m.k)].map(k=>{const m=MD.find(x=>x.k==k);return `<button class="btn ${(D.mm||'auto')==k?'':'ghost'}" onclick="D.mm='${k}';save();applyMood();render()">${k=='auto'?'🔄 Auto':k=='off'?'⛔ Off':m.i+' '+m.n}</button>`}).join('')}</div></div><div class="card" style="margin-top:1rem"><b>Theme</b><div class="row" style="margin-top:.5rem">${['pastel','lavender','pink','dark'].map(t=>`<button class="btn ${D.theme==t?'':'ghost'}" onclick="D.theme='${t}';document.documentElement.dataset.theme='${t}';save();applyMood();render()">${t}</button>`).join('')}</div></div><div class="card" style="margin-top:1rem"><small>Data is saved only in this browser (localStorage) for demo. It is not private or secure. For real login, private photos and sync, connect Supabase/Firebase later.</small><br><br><button class="btn ghost" onclick="ask('Erase all data in this browser?',()=>{localStorage.removeItem('${K}');logout()})">Reset all data</button> <button class="btn" onclick="logout()">Logout</button></div>`}
+let SND=1,wd=0;
+function chime(){try{const ac=window.AC||(window.AC=new (window.AudioContext||window.webkitAudioContext)());ac.resume();[659,784,988,1319].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.18;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1)})}catch(x){}}
+function welcome(){if(wd||!SND)return;wd=1;chime();try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Welcome, Nidhi');u.lang='en-US';u.rate=.9;u.pitch=1.25;const v=speechSynthesis.getVoices().find(v=>/en/i.test(v.lang)&&/female|zira|samantha|google us/i.test(v.name));if(v)u.voice=v;setTimeout(()=>speechSynthesis.speak(u),500)}catch(x){}}
+if(navigator.userActivation&&navigator.userActivation.hasBeenActive)welcome();
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>welcome(),{once:true}));
+addEventListener('pointerdown',ev=>{for(let i=0;i<5;i++){const s=document.createElement('span');s.className='sp';s.textContent=['✨','💖','🌸'][i%3];s.style.left=ev.clientX+(Math.random()*50-25)+'px';s.style.top=ev.clientY+(Math.random()*30-15)+'px';document.body.append(s);setTimeout(()=>s.remove(),900)}});
+let RN=null,BG=0,SS={i:0,t:null,k:''};
+const IDB=()=>new Promise((r,j)=>{const q=indexedDB.open('nlu',1);q.onupgradeneeded=()=>q.result.createObjectStore('a');q.onsuccess=()=>r(q.result);q.onerror=()=>j()});
+async function aput(id,b){const d=await IDB();return new Promise((r,j)=>{const t=d.transaction('a','readwrite');t.objectStore('a').put(b,id);t.oncomplete=r;t.onerror=j})}
+async function aget(id){const d=await IDB();return new Promise(r=>{const q=d.transaction('a').objectStore('a').get(id);q.onsuccess=()=>r(q.result);q.onerror=()=>r()})}
+function bg(){if(BG)return;const m=D.music.find(x=>x.id=='s1'&&(x.aud||x.url))||D.music.find(x=>x.aud||x.url);if(!m)return;BG=1;play(m.id)}
+addEventListener('pointerdown',()=>{if(authed())bg()});
+function setBtn(){const on=RN||!A.paused,b=$('#pp'),m=$('#mini');if(b)b.textContent=on?'⏸':'▶';if(m){m.hidden=!authed();m.textContent=on?'⏸ 🎵 Music':'▶ 🎵 Music'}}
+function rain(){if(RN){RN.stop();RN=null;return setBtn()}try{A.pause();const ac=window.AC||(window.AC=new (window.AudioContext||window.webkitAudioContext)());ac.resume();const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}const s=ac.createBufferSource();s.buffer=b;s.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=1800;const g=ac.createGain();g.gain.value=A.volume*.6;s.connect(f);f.connect(g);g.connect(ac.destination);s.start();RN={g,stop:()=>{s.stop();s.disconnect()}}}catch(x){toast('Sound is not supported here')}setBtn()}
+function slide(k){const a=D[k].filter(x=>x.img);if(!a.length)return toast('Add a photo first 📸');SS.k=k;SS.i=((SS.i%a.length)+a.length)%a.length;const x=a[SS.i];modal(`<img src="${x.img}" alt="" style="width:100%"><h3>${e(x.title)}</h3><small>${SS.i+1} / ${a.length}</small><div class="row" style="margin-top:.6rem"><button class="btn ghost" onclick="SS.i--;slide('${k}')">◀</button><button class="btn" onclick="ssAuto()">${SS.t?'⏸ Pause':'▶ Auto'}</button><button class="btn ghost" onclick="SS.i++;slide('${k}')">▶</button><button class="btn ghost" onclick="closeM()">Close</button></div>`)}
+function ssAuto(){if(SS.t){clearInterval(SS.t);SS.t=null}else SS.t=setInterval(()=>{SS.i++;slide(SS.k)},2500);slide(SS.k)}
+function view(k,id){const c=C[k],x=D[k].find(o=>o.id==id),lock=k=='future'&&x.date>today();let h=(x.img?`<img src="${x.img}" alt="">`:'')+`<h2>${e(x.title)}</h2>`;c.f.slice(1).forEach(f=>{const v=x[f[0]];if(!v&&v!==0)return;if(lock&&f[0]=='story')return h+='<p>🔒 This letter is still locked.</p>';h+=`<p><small>${f[1].split(' (')[0]}</small><br>${e(v)}</p>`});if(k=='books')h+=`<small>Progress: <b id="pv2">${x.progress||0}</b>%</small><input type="range" value="${x.progress||0}" oninput="bk('${id}',this.value)"><div class="row">${c.f[2][3].map(s=>`<button class="btn ${x.status==s?'':'ghost'}" onclick="bs('${id}','${s}')">${s}</button>`).join('')}</div>`;h+=`<div class="row" style="margin-top:.8rem"><button class="btn" onclick="openForm('${k}','${id}')">✏️ Edit</button><button class="btn ghost" onclick="closeM()">Close</button></div>`;modal(h)}
+function bk(id,v){const x=D.books.find(o=>o.id==id);x.progress=+v;if(+v>=100)x.status='Completed';else if(x.status=='Want to Read'&&+v>0)x.status='Currently Reading';save();$('#pv2').textContent=v}
+function bs(id,s){const x=D.books.find(o=>o.id==id);x.status=s;if(s=='Completed')x.progress=100;save();view('books',id)}
+const MD=[
+{k:'spring',n:'Spring',i:'🌸',l:'linear-gradient(135deg,#fff0f6,#ffe0ee,#fff6ea)',d:'linear-gradient(135deg,#26182a,#331d33)',a:'#ee5d98',b:'#f6a6c8',p:['🌸','🌷','🌼','💗']},
+{k:'sunset',n:'Sunset',i:'🌅',l:'linear-gradient(135deg,#ffe6d5,#ffd0e0,#fff1dc)',d:'linear-gradient(135deg,#2f1d24,#3a2030)',a:'#f08a6c',b:'#e07aa8',p:['🌅','✨','🧡','💗']},
+{k:'rain',n:'Rainy',i:'☔',l:'linear-gradient(135deg,#e3eefc,#e6defc,#f2f6ff)',d:'linear-gradient(135deg,#16202f,#1f1a33)',a:'#6f9bd8',b:'#a58be0',p:['💧','☔','💧','✨']},
+{k:'night',n:'Night',i:'🌙',l:'linear-gradient(135deg,#e4e0fa,#d6d0f5,#eee8ff)',d:'linear-gradient(135deg,#0f1022,#1c1535)',a:'#8f86e8',b:'#c39be8',p:['⭐','🌙','✨','⭐']},
+{k:'dream',n:'Dreamy',i:'✨',l:'linear-gradient(135deg,#fff0f6,#f1e8ff,#fff4ea)',d:'linear-gradient(135deg,#1d1626,#2a1f3a)',a:'#e07aa8',b:'#b69ae6',p:['✨','❤️','🌸','💗']}];
+let MI=-1,ML=0;
+function setMood(i,say){const m=MD[i];if(!m||i==MI)return;MI=i;const r=document.documentElement,dk=r.dataset.theme=='dark',L=[$('#mb1'),$('#mb2')];ML=1-ML;L[ML].style.background=dk?m.d:m.l;L[ML].style.opacity=1;L[1-ML].style.opacity=0;r.style.setProperty('--ac',m.a);r.style.setProperty('--ac2',m.b);document.querySelectorAll('#hearts span').forEach((s,j)=>s.textContent=m.p[j%m.p.length]);if(say)toast(m.i+' '+m.n+' mood')}
+function mood0(){MI=-1;$('#mb1').style.opacity=0;$('#mb2').style.opacity=0;const r=document.documentElement.style;r.removeProperty('--ac');r.removeProperty('--ac2');document.querySelectorAll('#hearts span').forEach((s,j)=>s.textContent=['❤️','✨','🌸','💗'][j%4])}
+function autoMood(){if(D.mm&&D.mm!='auto')return;let i;if(RN)i=2;else if(A.duration&&!A.paused)i=Math.min(MD.length-1,Math.floor(A.currentTime/A.duration*MD.length));else i=Math.floor(Date.now()/45000)%MD.length;setMood(i)}
+function applyMood(){const mm=D.mm||'auto';MI=-1;if(mm=='off')return mood0();if(mm=='auto')return autoMood();setMood(MD.findIndex(x=>x.k==mm),1)}
+applyMood();setInterval(autoMood,3000);
+if(authed())enter();
+</script></body></html>
