@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#fff0f6"/>
+      <stop offset="55%" stop-color="#f1e8ff"/>
+      <stop offset="100%" stop-color="#f6c6dc"/>
+    </radialGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ee5d98"/>
+      <stop offset="100%" stop-color="#b69ae6"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M256 400c-7 0-13-2-18-7-60-52-126-105-126-171 0-45 37-82 82-82 23 0 44 10 62 27 18-17 39-27 62-27 45 0 82 37 82 82 0 66-66 119-126 171-5 5-11 7-18 7z" fill="url(#heart)"/>
+  <text x="256" y="130" font-family="Georgia,serif" font-size="96" text-anchor="middle" fill="#ffffff" opacity="0.95">🌸</text>
+  <text x="92" y="450" font-size="78" text-anchor="middle">✨</text>
+  <text x="420" y="450" font-size="78" text-anchor="middle">💗</text>
+</svg>
